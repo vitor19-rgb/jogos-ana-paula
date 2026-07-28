@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Jogos e Memes</title>
+    <style>
+        /* 1. RESET BÁSICO */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        /* 2. ESTILO DO CORPO E FUNDO ANIMADO */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            /* Cria um fundo com mistura de cores (Gradiente) */
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #61045f, #20002c);
+            background-size: 400% 400%; /* Deixa o fundo gigante para podermos movê-lo */
+            /* Aplica a animação chamada 'mudaCor' que dura 15 segundos e se repete para sempre (infinite) */
+            animation: mudaCor 15s ease infinite; 
+            color: #ffffff; /* Letras brancas para contrastar com o fundo escuro */
+            padding: 50px 20px;
+            min-height: 100vh; /* Garante que o fundo ocupe a tela toda no mínimo */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 3. A ANIMAÇÃO DO FUNDO (KEYFRAMES) */
+        /* Aqui dizemos como o fundo vai se comportar do início (0%) ao fim (100%) da animação */
+        @keyframes mudaCor {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 4. CONTAINER PRINCIPAL (Agora maior) */
+        .container { 
+            max-width: 1200px; /* Aumentamos de 1000px para 1200px */
+            margin: 0 auto; 
+            flex-grow: 1; /* Faz o container empurrar o rodapé para o fundo */
+        }
+
+        /* 5. TÍTULO DA PÁGINA (Maior e com sombra) */
+        h2 { 
+            font-size: 48px; /* Aumentamos bastante o tamanho da letra */
+            margin-bottom: 40px; 
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px; /* Espaço entre as letras */
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5); /* Sombra preta para destacar o texto */
+        }
+
+        /* 6. A GALERIA */
+        .galeria {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px; /* Aumentamos o espaço entre os cartões */
+        }
+
+        /* 7. OS CARTÕES (Maiores e mais profissionais) */
+        .card {
+            background: #ffffff;
+            border-radius: 16px; /* Bordas mais redondas */
+            overflow: hidden;
+            /* Sombra escura ao redor do cartão branco */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); 
+            width: 320px; /* CARTÃO MAIOR: aumentamos de 220px para 320px */
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s ease, box-shadow 0.4s ease; /* Animação mais suave */
+        }
+
+        /* EFEITO AO PASSAR O MOUSE (Hover) - Agora ele sobe mais e a sombra cresce */
+        .card:hover {
+            transform: translateY(-10px) scale(1.02); /* Sobe um pouco e dá um leve zoom */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        /* 8. AS IMAGENS (Maiores) */
+        .card img {
+            width: 100%;
+            height: 280px; /* IMAGEM MAIOR: aumentamos de 200px para 280px */
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 9. AS LEGENDAS */
+        .card .legenda {
+            padding: 20px 15px; /* Mais espaço interno */
+            font-family: "Courier New", monospace;
+            font-size: 18px; /* LETRA MAIOR */
+            text-align: center;
+            color: #1e3c72; /* Cor azul escuro para ler bem no fundo branco */
+            font-weight: bold;
+            background-color: #f4f6f9;
+        }
+
+        /* 10. RODAPÉ (Assinatura do criador) */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <!-- Título principal da página -->
+        <h2>Tema sobre jogos</h2>
+        
+        <!-- Galeria de imagens -->
+        <div class="galeria">
+            <!-- Cartão 1: Roblox -->
+            <div class="card">
+                <img src="https://res.cloudinary.com/dobhlsnjg/image/upload/81YoKLnmDTL._AC_UF1000_1000_QL80__bqpyui.jpg" alt="Roblox">
+                <div class="legenda">imagem1 roblox</div>
+            </div>
+            
+            <!-- Cartão 2: Shrek Aura Pro Max -->
+            <div class="card">
+                <img src="https://res.cloudinary.com/dobhlsnjg/image/upload/images_oua69i.jpg" alt="Shrek 1">
+                <div class="legenda">imagem 2 aura pro max o sherek</div>
+            </div>
+            
+            <!-- Cartão 3: Shrek Extra -->
+            <div class="card">
+                <img src="https://res.cloudinary.com/dobhlsnjg/image/upload/images_1_uliy1o.jpg" alt="Shrek 2">
+                <div class="legenda">imagem 3 sherek</div>
+            </div>
+            
+            <!-- Cartão 4: GIF do Shrek -->
+            <div class="card">
+                <img src="https://res.cloudinary.com/dobhlsnjg/image/upload/delpchh-7c439b95-5974-486b-ab80-87819204bea0_cco5bc.gif" alt="GIF do Shrek">
+                <div class="legenda">outro gif sherek</div>
+            </div>
+        </div> 
+    </div>
+
+    <!-- RODAPÉ COM A SUA ASSINATURA -->
+    <footer>
+        Desenvolvido  por Vitor Rafael
+    </footer>
+
+</body>
+</html>
